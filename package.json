@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "data": "node tools/build_data.js",
     "external": "node tools/fetch_external.js",
-    "frnames": "node tools/fetch_fr_names.js"
+    "frnames": "node tools/fetch_fr_names.js",
+    "families": "node tools/fetch_families.js"
   },
   "dependencies": {
     "marked": "^18.1.3",

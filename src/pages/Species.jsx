@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
 import species from '../data/species.json'
+import families from '../data/families.json'
 import { useExternal } from '../lib/external'
 import Photo from '../components/Photo'
 import tree from '../data/key.json'
@@ -17,6 +18,8 @@ const LINKS = [
   ['gbif', 'GBIF'],
 ]
 
+const FRANCE = 'https://www.inaturalist.org/observations?place_id=6753&view=species&locale=fr&taxon_id='
+
 export default function Species() {
   const { id } = useParams()
   const external = useExternal()
@@ -28,6 +31,7 @@ export default function Species() {
   const deadlyConfusions = confusions.filter((c) => species[c].edibility === 'mortel')
   const path = pathTo(id)
   const [hero, ...more] = external[id]?.photos ?? []
+  const family = families[id]
   const links = LINKS.filter(([key]) => external[id]?.[key])
 
   return (
@@ -94,6 +98,28 @@ export default function Species() {
               <li key={key}><a href={external[id][key]} target="_blank" rel="noopener">{label}</a></li>
             ))}
           </ul>
+        </section>
+      )}
+
+      {family && (
+        <section>
+          <h2>Espèces proches</h2>
+          <p>Division / Classe / Ordre / Famille : {family.path}</p>
+          <ul className="external-links">
+            <li>
+              <a href={FRANCE + family.family[0]} target="_blank" rel="noopener">
+                Toutes les espèces de la famille {family.family[1]} observées en France
+              </a>
+            </li>
+            {family.genus && (
+              <li>
+                <a href={FRANCE + family.genus[0]} target="_blank" rel="noopener">
+                  Toutes les espèces du genre {family.genus[1]} observées en France
+                </a>
+              </li>
+            )}
+          </ul>
+          <p className="hint">Photos iNaturalist : ces espèces ne sont pas toutes dans le livret et leur comestibilité n'y est pas indiquée.</p>
         </section>
       )}
 
